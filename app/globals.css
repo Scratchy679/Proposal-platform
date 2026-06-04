@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── TipTap editor ── */
+.ProseMirror {
+  outline: none;
+  min-height: 400px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Basic readable typography inside the editor */
+.editor-area .ProseMirror h1 { font-size: 1.5rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: #0f172a; }
+.editor-area .ProseMirror h2 { font-size: 1.2rem; font-weight: 700; margin: 1rem 0 0.4rem; color: #1e293b; }
+.editor-area .ProseMirror h3 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0 0.3rem; color: #334155; }
+.editor-area .ProseMirror p  { font-size: 0.92rem; line-height: 1.7; color: #334155; margin-bottom: 0.6rem; }
+.editor-area .ProseMirror ul,
+.editor-area .ProseMirror ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+.editor-area .ProseMirror li { font-size: 0.92rem; line-height: 1.65; color: #334155; margin-bottom: 0.3rem; }
+.editor-area .ProseMirror strong { font-weight: 700; color: #0f172a; }
+.editor-area .ProseMirror em { font-style: italic; }
+
+/* ══════════════════════════════════════════
+   PUBLIC PROPOSAL PAGE — editorial style
+   ══════════════════════════════════════════ */
+
+.proposal-content {
+  color: #111;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Main section heading ── */
+.proposal-content h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+  margin-top: 4rem;
+  margin-bottom: 1.25rem;
+}
+
+.proposal-content h1:first-child {
+  margin-top: 0;
+}
+
+/* ── Intro paragraph — narrow left-aligned with rule ── */
+.proposal-content h1 + p {
+  max-width: 55%;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1.5px solid #111;
+}
+
+/* ── Sub-heading ── */
+.proposal-content h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: #0a0a0a;
+  margin-top: 3rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+/* ── Section label ── */
+.proposal-content h3 {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Body text ── */
+.proposal-content p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* ══════════════════════════════════════════
+   NUMBERED SECTIONS — 2-column editorial grid
+
+   Claude outputs:
+     <ul>
+       <li><strong>01</strong><em>TITLE</em>Body</li>
+     </ul>
+
+   TipTap stores + renders as:
+     <ul>
+       <li><p><strong>01</strong><em>TITLE</em>Body</p></li>
+     </ul>
+
+   CSS Grid makes them 2-per-row. display:block on
+   strong + em creates the visual stacking inside each cell.
+   ══════════════════════════════════════════ */
+
+.proposal-content ul,
+.proposal-content ol {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 5rem;
+  align-items: start;
+}
+
+.proposal-content ul li,
+.proposal-content ol li {
+  padding: 0;
+}
+
+/* Reset the p inside li */
+.proposal-content ul li p,
+.proposal-content ol li p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #444;
+}
+
+/* Big number — the first <strong> inside li > p */
+.proposal-content ul li p strong:first-child,
+.proposal-content ol li p strong:first-child {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #0a0a0a;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+/* Small-caps label — the <em> inside li > p */
+.proposal-content ul li p em,
+.proposal-content ol li p em {
+  display: block;
+  font-style: normal;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Mobile — single column */
+@media (max-width: 640px) {
+  .proposal-content ul,
+  .proposal-content ol {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .proposal-content h1 + p {
+    max-width: 100%;
+  }
+}

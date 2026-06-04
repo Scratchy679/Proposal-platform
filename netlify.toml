@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  # Ensure @react-pdf/renderer font/asset files are bundled into serverless functions
+  included_files = ["node_modules/@react-pdf/**", "node_modules/fontkit/**", "node_modules/pdfkit/**"]
+
+[context.production.environment]
+  NODE_ENV = "production"
